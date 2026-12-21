@@ -4,11 +4,11 @@ Grafana dashboards for KubeMine, synchronized directly into Grafana via Git Sync
 
 ## Layout
 
-- `dashboards/` — top-level overview and SLO/budget boards
-- `dashboards/gameplay-and-simulation/` — hot-path gameplay, cell simulation, handoffs, players, world state, and world administration
-- `dashboards/control-plane-and-messaging/` — gRPC control plane, NATS backbone, drainable outboxes, orchestrator, and registry
-- `dashboards/infrastructure/` — Kubernetes workloads, host nodes, NATS/JetStream, CockroachDB, etcd, and KurrentDB
-- `dashboards/observability-and-logs/` — Loki log explorer and telemetry pipeline self-monitoring
+- `dashboards/` — top-level landing boards (`KubeMine — Overview`, `KubeMine — SLOs, Budgets & Alerts`)
+- `dashboards/Gameplay & Simulation/` — cell simulation, handoff & spatial directory, player & gateway, world state & administration
+- `dashboards/Control Plane & Messaging/` — gRPC control plane, backbone & drainable outboxes, orchestrator & registry
+- `dashboards/Infrastructure/` — Kubernetes workloads, nodes & network, NATS & JetStream, CockroachDB, etcd, KurrentDB
+- `dashboards/Observability & Logs/` — Loki logs explorer, telemetry pipeline self-monitoring
 
 ## Datasource UIDs
 
