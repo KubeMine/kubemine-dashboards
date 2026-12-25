@@ -152,7 +152,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(kubemine_lease_active_ratio{instance=~\"${instance:regex}\"}) or vector(0)",
+          "expr": "max(kubemine_spatial_lease_active{instance=~\"${instance:regex}\"}) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,

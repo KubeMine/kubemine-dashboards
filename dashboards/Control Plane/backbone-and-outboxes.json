@@ -376,7 +376,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(kubemine_dlq_depth_ratio) or vector(0)",
+          "expr": "sum(kubemine_dlq_depth) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -442,7 +442,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(kubemine_outbox_depth_ratio) or vector(0)",
+          "expr": "sum(kubemine_outbox_depth) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -964,7 +964,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max by (service) (kubemine_outbox_depth_ratio)",
+          "expr": "max by (service) (kubemine_outbox_depth)",
           "legendFormat": "outbox {{service}}",
           "range": true,
           "instant": false,
@@ -976,7 +976,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max by (service) (kubemine_dlq_depth_ratio)",
+          "expr": "max by (service) (kubemine_dlq_depth)",
           "legendFormat": "dlq {{service}}",
           "range": true,
           "instant": false,

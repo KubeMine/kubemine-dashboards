@@ -320,7 +320,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(kubemine_registry_entries_loaded_ratio) or vector(0)",
+          "expr": "max(kubemine_registry_entries_loaded) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -627,7 +627,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "kubemine_registry_entries_loaded_ratio",
+          "expr": "kubemine_registry_entries_loaded",
           "legendFormat": "{{instance}}",
           "range": true,
           "instant": false,

@@ -809,7 +809,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service) (kubemine_dlq_depth_ratio)",
+          "expr": "sum by (service) (kubemine_dlq_depth)",
           "legendFormat": "dlq {{service}}",
           "range": true,
           "instant": false,
@@ -821,7 +821,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service) (kubemine_outbox_depth_ratio)",
+          "expr": "sum by (service) (kubemine_outbox_depth)",
           "legendFormat": "outbox {{service}}",
           "range": true,
           "instant": false,
