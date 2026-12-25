@@ -153,7 +153,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(kubemine_player_players_online_ratio) or vector(0)",
+          "expr": "max(kubemine_player_players_online) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -285,7 +285,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(kubemine_gateway_lease_active_ratio) or vector(0)",
+          "expr": "max(kubemine_gateway_lease_active) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -426,7 +426,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (kubemine_player_players_online_ratio)",
+          "expr": "max by (instance) (kubemine_player_players_online)",
           "legendFormat": "player online ({{instance}})",
           "range": true,
           "instant": false,
@@ -450,7 +450,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (kubemine_gateway_lease_active_ratio)",
+          "expr": "max by (instance) (kubemine_gateway_lease_active)",
           "legendFormat": "gw leases ({{instance}})",
           "range": true,
           "instant": false,

@@ -111,7 +111,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(kubemine_player_players_online_ratio) or vector(0)",
+          "expr": "max(kubemine_player_players_online) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -385,7 +385,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(kubemine_dlq_depth_ratio) or vector(0)",
+          "expr": "sum(kubemine_dlq_depth) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -451,7 +451,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(kubemine_outbox_depth_ratio) or vector(0)",
+          "expr": "sum(kubemine_outbox_depth) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
