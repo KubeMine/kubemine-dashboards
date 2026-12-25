@@ -1,7 +1,7 @@
 {
   "uid": "km-telemetry-pipeline",
   "title": "Telemetry Pipeline",
-  "description": "Self-monitoring for OTel Collector, Prometheus TSDB & scrape pools, Alertmanager, and Grafana.",
+  "description": "Self-monitoring for Grafana Alloy, Prometheus scrape targets & TSDB, Alertmanager, and Grafana.",
   "tags": [
     "kubemine",
     "observability",
@@ -170,7 +170,7 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "OTel Collector Up",
+      "title": "Alloy Up",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -189,7 +189,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(up{job=\"otel-collector-self\"}) or vector(0)",
+          "expr": "min(up{job=\"kubernetes-pods\",service_name=\"alloy\"}) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -492,7 +492,7 @@
     {
       "id": 8,
       "type": "stat",
-      "title": "OTel Export Queue",
+      "title": "Alloy Max Pod Memory",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -511,7 +511,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "max(otelcol_exporter_queue_size) or vector(0)",
+          "expr": "max(alloy_resources_process_resident_memory_bytes) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -520,7 +520,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "bytes",
           "noValue": "0",
           "thresholds": {
             "mode": "absolute",
@@ -531,11 +531,11 @@
               },
               {
                 "color": "yellow",
-                "value": 200
+                "value": 314572800
               },
               {
                 "color": "red",
-                "value": 800
+                "value": 377487360
               }
             ]
           },
@@ -562,7 +562,7 @@
     {
       "id": 10,
       "type": "row",
-      "title": "OTel Collector Throughput & Drops",
+      "title": "Alloy Log Shipping",
       "collapsed": false,
       "gridPos": {
         "x": 0,
@@ -575,7 +575,7 @@
     {
       "id": 11,
       "type": "timeseries",
-      "title": "OTel Metrics & Logs Ingested vs Exported",
+      "title": "Alloy Log Entries, Read Lines & Retries",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -594,8 +594,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(otelcol_receiver_accepted_metric_points[5m]))",
-          "legendFormat": "accepted metrics/s",
+          "expr": "sum(rate(loki_source_file_read_lines_total[5m]))",
+          "legendFormat": "read lines/s",
           "range": true,
           "instant": false,
           "refId": "A"
@@ -606,8 +606,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(otelcol_exporter_sent_metric_points[5m]))",
-          "legendFormat": "exported metrics/s",
+          "expr": "sum(rate(loki_write_sent_entries_total[5m]))",
+          "legendFormat": "sent entries/s",
           "range": true,
           "instant": false,
           "refId": "B"
@@ -618,8 +618,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(otelcol_receiver_accepted_log_records[5m]))",
-          "legendFormat": "accepted logs/s",
+          "expr": "sum(rate(loki_write_dropped_entries_total[5m]))",
+          "legendFormat": "dropped entries/s",
           "range": true,
           "instant": false,
           "refId": "C"
@@ -630,8 +630,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(otelcol_exporter_sent_log_records[5m]))",
-          "legendFormat": "exported logs/s",
+          "expr": "sum(rate(loki_write_batch_retries_total[5m]))",
+          "legendFormat": "batch retries/s",
           "range": true,
           "instant": false,
           "refId": "D"
@@ -697,7 +697,7 @@
     {
       "id": 12,
       "type": "timeseries",
-      "title": "OTel Collector Drops, Queue & Memory",
+      "title": "Alloy Log Bytes Read, Sent & Dropped",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -716,8 +716,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(otelcol_receiver_failed_metric_points[5m]))",
-          "legendFormat": "failed metrics/s",
+          "expr": "sum(rate(loki_source_file_read_bytes_total[5m]))",
+          "legendFormat": "read bytes/s",
           "range": true,
           "instant": false,
           "refId": "A"
@@ -728,8 +728,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(otelcol_receiver_failed_log_records[5m]))",
-          "legendFormat": "failed logs/s",
+          "expr": "sum(rate(loki_write_sent_bytes_total[5m]))",
+          "legendFormat": "sent bytes/s",
           "range": true,
           "instant": false,
           "refId": "B"
@@ -740,11 +740,110 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(otelcol_exporter_queue_size)",
-          "legendFormat": "queue size",
+          "expr": "sum(rate(loki_write_dropped_bytes_total[5m]))",
+          "legendFormat": "dropped bytes/s",
           "range": true,
           "instant": false,
           "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "spanNulls": false,
+            "showPoints": "never",
+            "pointSize": 4,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisBorderShow": false,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "type": "row",
+      "title": "Prometheus Scrape Targets",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Scrape Target Health (up) by Service",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "min by (service_name) (up{job=\"kubernetes-pods\", service_name!=\"\"})",
+          "legendFormat": "{{service_name}}",
+          "range": true,
+          "instant": false,
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -805,22 +904,194 @@
       }
     },
     {
-      "id": 20,
+      "id": 23,
+      "type": "timeseries",
+      "title": "Scrape Duration by Service",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 14,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "max by (service_name) (scrape_duration_seconds{job=\"kubernetes-pods\", service_name!=\"\"})",
+          "legendFormat": "{{service_name}}",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "spanNulls": false,
+            "showPoints": "never",
+            "pointSize": 4,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisBorderShow": false,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "type": "timeseries",
+      "title": "Scrape Samples Scraped by Service",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 14,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (service_name) (scrape_samples_scraped{job=\"kubernetes-pods\", service_name!=\"\"})",
+          "legendFormat": "{{service_name}}",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "spanNulls": false,
+            "showPoints": "never",
+            "pointSize": 4,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisBorderShow": false,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        }
+      }
+    },
+    {
+      "id": 25,
       "type": "row",
-      "title": "Prometheus Scrape & Alertmanager",
+      "title": "Alloy Component Health & Alertmanager",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 13,
+        "y": 21,
         "w": 24,
         "h": 1
       },
       "panels": []
     },
     {
-      "id": 21,
+      "id": 26,
       "type": "timeseries",
-      "title": "Prometheus Scrape Duration p99 & Target Count",
+      "title": "Alloy Component Health",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -828,7 +1099,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 22,
         "w": 12,
         "h": 7
       },
@@ -839,8 +1110,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(prometheus_target_scrape_duration_seconds_bucket[5m])))",
-          "legendFormat": "scrape p99",
+          "expr": "sum(alloy_component_controller_running_components)",
+          "legendFormat": "running components",
           "range": true,
           "instant": false,
           "refId": "A"
@@ -851,16 +1122,40 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(prometheus_engine_query_duration_histogram_seconds_bucket[5m])))",
-          "legendFormat": "query p99",
+          "expr": "min(alloy_config_last_load_successful)",
+          "legendFormat": "config loaded",
           "range": true,
           "instant": false,
           "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum(alloy_config_load_failures_total)",
+          "legendFormat": "config load failures",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum(alloy_component_evaluation_queue_size)",
+          "legendFormat": "evaluation queue",
+          "range": true,
+          "instant": false,
+          "refId": "D"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "s",
+          "unit": "short",
           "color": {
             "mode": "palette-classic"
           },
@@ -926,7 +1221,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 14,
+        "y": 22,
         "w": 12,
         "h": 7
       },

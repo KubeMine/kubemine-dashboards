@@ -1363,7 +1363,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "avg by (job) (up{job=~\"otel-collector|prometheus|alertmanager|grafana|kurrentdb|kubernetes-service-endpoints|kubernetes-pods\"})",
+          "expr": "avg by (job) (up{job=~\"prometheus|alertmanager|grafana|kurrentdb|kubernetes-service-endpoints|kubernetes-pods\"})",
           "legendFormat": "{{job}}",
           "range": true,
           "instant": false,
