@@ -436,7 +436,7 @@
     {
       "id": 7,
       "type": "stat",
-      "title": "OTel Failed Records (5m)",
+      "title": "Alloy Dropped Log Entries (5m)",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -455,7 +455,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(sum(increase(otelcol_receiver_failed_metric_points[5m])) or vector(0)) + (sum(increase(otelcol_receiver_failed_log_records[5m])) or vector(0))",
+          "expr": "sum(increase(loki_write_dropped_entries_total[5m])) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -982,7 +982,7 @@
     {
       "id": 33,
       "type": "timeseries",
-      "title": "OTel Collector Queue Utilization",
+      "title": "Alloy Log Drops & Write Retries",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -1001,16 +1001,28 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "otelcol_exporter_queue_size / clamp_min(otelcol_exporter_queue_capacity, 1)",
-          "legendFormat": "{{exporter}}",
+          "expr": "sum(rate(loki_write_dropped_entries_total[5m]))",
+          "legendFormat": "dropped entries/s",
           "range": true,
           "instant": false,
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum(rate(loki_write_batch_retries_total[5m]))",
+          "legendFormat": "write retries/s",
+          "range": true,
+          "instant": false,
+          "refId": "B"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit",
+          "unit": "ops",
           "color": {
             "mode": "palette-classic"
           },
@@ -1045,9 +1057,7 @@
               }
             ]
           },
-          "mappings": [],
-          "min": 0,
-          "max": 1
+          "mappings": []
         },
         "overrides": []
       },
