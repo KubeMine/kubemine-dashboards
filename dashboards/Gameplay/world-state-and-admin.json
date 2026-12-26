@@ -266,7 +266,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_world_admin_snapshots_total[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_world_admin_snapshots_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_world_admin_snapshots_total[15m]) unless last_over_time(kubemine_world_admin_snapshots_total[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -461,7 +461,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_ledger_seals_total[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_ledger_seals_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_ledger_seals_total[15m]) unless last_over_time(kubemine_ledger_seals_total[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,

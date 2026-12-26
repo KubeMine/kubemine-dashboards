@@ -351,7 +351,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_handoff_decisions_total[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_handoff_decisions_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_handoff_decisions_total[15m]) unless last_over_time(kubemine_handoff_decisions_total[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -413,7 +413,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_fence_rejections_total[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_fence_rejections_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_fence_rejections_total[15m]) unless last_over_time(kubemine_fence_rejections_total[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -483,7 +483,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_seals_recorded_total[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_seals_recorded_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_seals_recorded_total[15m]) unless last_over_time(kubemine_seals_recorded_total[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,

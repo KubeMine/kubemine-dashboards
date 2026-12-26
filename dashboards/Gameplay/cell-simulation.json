@@ -388,7 +388,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_tick_overruns_total{instance=~\"${instance:regex}\"}[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_tick_overruns_total{instance=~\"${instance:regex}\"}[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_tick_overruns_total{instance=~\"${instance:regex}\"}[15m]) unless last_over_time(kubemine_tick_overruns_total{instance=~\"${instance:regex}\"}[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -528,7 +528,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(increase(kubemine_cell_player_evictions_total{instance=~\"${instance:regex}\"}[15m])) or vector(0)",
+          "expr": "sum((label_replace(increase(kubemine_cell_player_evictions_total{instance=~\"${instance:regex}\"}[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_cell_player_evictions_total{instance=~\"${instance:regex}\"}[15m]) unless last_over_time(kubemine_cell_player_evictions_total{instance=~\"${instance:regex}\"}[1h] offset 15m)))) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,

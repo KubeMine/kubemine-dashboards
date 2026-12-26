@@ -2650,7 +2650,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service, outcome) (increase(kubemine_housekeeping_runs_total[15m]))",
+          "expr": "sum by (service, outcome) ((label_replace(increase(kubemine_housekeeping_runs_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_housekeeping_runs_total[15m]) unless last_over_time(kubemine_housekeeping_runs_total[1h] offset 15m))))",
           "legendFormat": "{{service}} {{outcome}}",
           "range": true,
           "instant": false,
@@ -2743,7 +2743,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service, row_kind) (increase(kubemine_housekeeping_deleted_rows_total[15m]))",
+          "expr": "sum by (service, row_kind) ((label_replace(increase(kubemine_housekeeping_deleted_rows_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_housekeeping_deleted_rows_total[15m]) unless last_over_time(kubemine_housekeeping_deleted_rows_total[1h] offset 15m))))",
           "legendFormat": "{{service}} {{row_kind}}",
           "range": true,
           "instant": false,

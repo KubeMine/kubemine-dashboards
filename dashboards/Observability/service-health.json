@@ -241,7 +241,7 @@
       "id": 4,
       "type": "stat",
       "title": "Unexpected Task Exits (15m)",
-      "description": "Background tasks that stopped before shutdown in the last fifteen minutes, across the pods that are up. Critical tasks take the service down with them and are often missed here, so read this with container restarts.",
+      "description": "Background tasks that stopped before shutdown in the last fifteen minutes. Critical tasks take the service down with them and are often missed here, so read this with container restarts.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -259,7 +259,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(sum(clamp_min(kubemine_task_unexpected_exits_total - (kubemine_task_unexpected_exits_total offset 15m or kubemine_task_unexpected_exits_total * 0), 0)) or vector(0)) * on() (max(up{job=\"kubernetes-pods\", service_name=~\"kubemine-.+\"}) == 1)",
+          "expr": "(sum((label_replace(increase(kubemine_task_unexpected_exits_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_task_unexpected_exits_total[15m]) unless last_over_time(kubemine_task_unexpected_exits_total[1h] offset 15m)))) or vector(0)) * on() (max(up{job=\"kubernetes-pods\", service_name=~\"kubemine-.+\"}) == 1)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -307,7 +307,7 @@
       "id": 5,
       "type": "stat",
       "title": "Transactions Given Up (15m)",
-      "description": "Database transactions that ran out of retries in the last fifteen minutes, across the pods that are up.",
+      "description": "Database transactions that ran out of retries in the last fifteen minutes.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -325,7 +325,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(sum(clamp_min(kubemine_database_transaction_retries_total{outcome=\"exhausted\"} - (kubemine_database_transaction_retries_total{outcome=\"exhausted\"} offset 15m or kubemine_database_transaction_retries_total{outcome=\"exhausted\"} * 0), 0)) or vector(0)) * on() (max(up{job=\"kubernetes-pods\", service_name=~\"kubemine-.+\"}) == 1)",
+          "expr": "(sum((label_replace(increase(kubemine_database_transaction_retries_total{outcome=\"exhausted\"}[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_database_transaction_retries_total{outcome=\"exhausted\"}[15m]) unless last_over_time(kubemine_database_transaction_retries_total{outcome=\"exhausted\"}[1h] offset 15m)))) or vector(0)) * on() (max(up{job=\"kubernetes-pods\", service_name=~\"kubemine-.+\"}) == 1)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -721,7 +721,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service, task) (clamp_min(kubemine_task_unexpected_exits_total - (kubemine_task_unexpected_exits_total offset 15m or kubemine_task_unexpected_exits_total * 0), 0))",
+          "expr": "sum by (service, task) ((label_replace(increase(kubemine_task_unexpected_exits_total[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_task_unexpected_exits_total[15m]) unless last_over_time(kubemine_task_unexpected_exits_total[1h] offset 15m))))",
           "legendFormat": "{{service}} {{task}}",
           "range": true,
           "instant": false,
@@ -828,7 +828,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service) (increase(kubemine_database_transaction_retries_total{outcome=\"retried\"}[15m]))",
+          "expr": "sum by (service) ((label_replace(increase(kubemine_database_transaction_retries_total{outcome=\"retried\"}[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_database_transaction_retries_total{outcome=\"retried\"}[15m]) unless last_over_time(kubemine_database_transaction_retries_total{outcome=\"retried\"}[1h] offset 15m))))",
           "legendFormat": "{{service}}",
           "range": true,
           "instant": false,
@@ -922,7 +922,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service) (clamp_min(kubemine_database_transaction_retries_total{outcome=\"exhausted\"} - (kubemine_database_transaction_retries_total{outcome=\"exhausted\"} offset 15m or kubemine_database_transaction_retries_total{outcome=\"exhausted\"} * 0), 0))",
+          "expr": "sum by (service) ((label_replace(increase(kubemine_database_transaction_retries_total{outcome=\"exhausted\"}[15m]), \"part\", \"increase\", \"\", \"\") or (min_over_time(kubemine_database_transaction_retries_total{outcome=\"exhausted\"}[15m]) unless last_over_time(kubemine_database_transaction_retries_total{outcome=\"exhausted\"}[1h] offset 15m))))",
           "legendFormat": "{{service}}",
           "range": true,
           "instant": false,
