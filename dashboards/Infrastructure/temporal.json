@@ -1,6 +1,6 @@
 {
   "uid": "km-temporal",
-  "title": "KubeMine \u2014 Temporal",
+  "title": "Temporal",
   "description": "Temporal workflow engine: workflow and activity outcomes, task queue backlog and polling, schedules, frontend and server RPCs, persistence health and housekeeping.",
   "tags": [
     "kubemine",
