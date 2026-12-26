@@ -332,7 +332,7 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "Chunks Streamed / s",
+      "title": "Gateway Joins / s",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -351,7 +351,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(kubemine_gateway_chunks_streamed_total[5m])) or vector(0)",
+          "expr": "sum(rate(kubemine_gateway_player_joins_total[5m])) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -394,7 +394,7 @@
     {
       "id": 10,
       "type": "row",
-      "title": "Sessions & Streaming",
+      "title": "Sessions & Logins",
       "collapsed": false,
       "gridPos": {
         "x": 0,
@@ -524,7 +524,7 @@
     {
       "id": 12,
       "type": "timeseries",
-      "title": "Chunk Streaming & Player Checkpoints",
+      "title": "Joins, Login Rejections & Status Pings",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -543,8 +543,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (instance) (rate(kubemine_gateway_chunks_streamed_total[5m]))",
-          "legendFormat": "chunks {{instance}}",
+          "expr": "sum by (outcome) (rate(kubemine_gateway_player_joins_total[5m]))",
+          "legendFormat": "join {{outcome}}",
           "range": true,
           "instant": false,
           "refId": "A"
@@ -555,11 +555,23 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (outcome) (rate(kubemine_player_checkpoints_total[5m]))",
-          "legendFormat": "checkpoint {{outcome}}",
+          "expr": "sum by (reason) (rate(kubemine_gateway_login_rejections_total[5m]))",
+          "legendFormat": "rejected {{reason}}",
           "range": true,
           "instant": false,
           "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (outcome) (rate(kubemine_gateway_status_pings_total[5m]))",
+          "legendFormat": "ping {{outcome}}",
+          "range": true,
+          "instant": false,
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -629,7 +641,7 @@
     {
       "id": 20,
       "type": "row",
-      "title": "Player & Gateway RPCs",
+      "title": "Player RPCs",
       "collapsed": false,
       "gridPos": {
         "x": 0,
@@ -642,7 +654,7 @@
     {
       "id": 21,
       "type": "timeseries",
-      "title": "Player & Gateway RPC Throughput",
+      "title": "Player RPC Throughput",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -661,7 +673,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (service_name, rpc_method, outcome) (rate(kubemine_rpc_requests_total{service_name=~\"kubemine-(player|gateway)\"}[5m]))",
+          "expr": "sum by (service_name, rpc_method, outcome) (rate(kubemine_rpc_requests_total{service_name=\"kubemine-player\"}[5m]))",
           "legendFormat": "{{service_name}} {{rpc_method}} ({{outcome}})",
           "range": true,
           "instant": false,
@@ -728,7 +740,7 @@
     {
       "id": 22,
       "type": "timeseries",
-      "title": "Player & Gateway RPC p99 Latency",
+      "title": "Player RPC p99 Latency",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -747,7 +759,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum by (le, rpc_method) (rate(kubemine_rpc_duration_seconds_bucket{service_name=~\"kubemine-(player|gateway)\"}[5m])))",
+          "expr": "histogram_quantile(0.99, sum by (le, rpc_method) (rate(kubemine_rpc_duration_seconds_bucket{service_name=\"kubemine-player\"}[5m])))",
           "legendFormat": "{{rpc_method}}",
           "range": true,
           "instant": false,

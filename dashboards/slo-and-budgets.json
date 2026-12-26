@@ -565,7 +565,7 @@
     {
       "id": 20,
       "type": "row",
-      "title": "Latency Budgets (50ms Tick / 200ms Handoff / Broker Hop)",
+      "title": "Latency (50ms Tick Budget / Handoff Phases / Broker Hop)",
       "collapsed": false,
       "gridPos": {
         "x": 0,
@@ -675,8 +675,8 @@
     {
       "id": 22,
       "type": "timeseries",
-      "title": "Handoff & Broker Hop p99 vs Budgets",
-      "description": "",
+      "title": "Handoff Phase & Broker Hop p99",
+      "description": "Handoff phases are shown because end-to-end handoff time is not recorded. The 200ms line is the end-to-end handoff budget, so a single phase above it already breaks the budget.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -694,8 +694,8 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(kubemine_handoff_latency_seconds_bucket[5m])))",
-          "legendFormat": "handoff p99",
+          "expr": "histogram_quantile(0.99, sum by (le, phase) (rate(kubemine_handoff_phase_seconds_bucket[5m])))",
+          "legendFormat": "handoff {{phase}}",
           "range": true,
           "instant": false,
           "refId": "A"

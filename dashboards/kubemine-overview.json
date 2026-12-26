@@ -295,8 +295,8 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "Handoff p99 (200ms budget)",
-      "description": "",
+      "title": "Slowest Handoff Phase p99",
+      "description": "Slowest recorded handoff phase. This is not the end-to-end handoff time, which has a 200ms budget.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -314,7 +314,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(kubemine_handoff_latency_seconds_bucket[5m]))) or vector(0)",
+          "expr": "max(histogram_quantile(0.99, sum by (le, phase) (rate(kubemine_handoff_phase_seconds_bucket[5m]))) >= 0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
@@ -324,7 +324,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "s",
-          "noValue": "0",
+          "noValue": "No handoffs",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -569,7 +569,7 @@
       "id": 9,
       "type": "stat",
       "title": "Rust Pods Ready",
-      "description": "Ready pods in kubemine-rust",
+      "description": "Ready pods in kubemine-app",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -587,7 +587,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(kube_pod_status_ready{namespace=\"kubemine-rust\",condition=\"true\"}) or vector(0)",
+          "expr": "sum(kube_pod_status_ready{namespace=\"kubemine-app\",condition=\"true\"}) or vector(0)",
           "legendFormat": "__auto",
           "range": true,
           "instant": false,
