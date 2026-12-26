@@ -8,7 +8,7 @@ Grafana dashboards for KubeMine, synchronized directly into Grafana via Git Sync
 - `dashboards/Gameplay/` — cell simulation, chat & commands, handoff & spatial directory, player & gateway, world state & administration
 - `dashboards/Control Plane/` — gRPC control plane, backbone & drainable outboxes, moderation & permissions, orchestrator & registry
 - `dashboards/Infrastructure/` — Kubernetes workloads, nodes & network, NATS & JetStream, CockroachDB, etcd, KurrentDB, Temporal
-- `dashboards/Observability/` — Loki logs explorer, telemetry pipeline self-monitoring
+- `dashboards/Observability/` — Loki logs explorer, service health, telemetry pipeline self-monitoring
 
 ## Datasource UIDs
 
