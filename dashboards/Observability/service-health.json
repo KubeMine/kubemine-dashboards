@@ -1,6 +1,6 @@
 {
   "uid": "km-service-health",
-  "title": "KubeMine \u2014 Service Health",
+  "title": "Service Health",
   "description": "Shared health signals for every KubeMine service: availability, restarts, background task exits, database retries, schema migrations and trace export.",
   "tags": [
     "kubemine",

@@ -1,6 +1,6 @@
 {
   "uid": "km-moderation-permissions",
-  "title": "KubeMine — Moderation & Permissions",
+  "title": "Moderation & Permissions",
   "description": "Moderation sanctions and expiry sweeps, permission operations, gRPC activity, and consumer and outbox health for the moderation and permissions services.",
   "tags": [
     "kubemine",
