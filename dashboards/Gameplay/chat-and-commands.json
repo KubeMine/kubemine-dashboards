@@ -1,6 +1,6 @@
 {
   "uid": "km-chat-commands",
-  "title": "KubeMine — Chat & Commands",
+  "title": "Chat & Commands",
   "description": "Chat delivery outcomes, command routing and latency, and consumer and outbox activity for the chat and command services.",
   "tags": [
     "kubemine",
